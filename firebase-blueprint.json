@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "UserAccountProfile": {
+      "title": "UserAccountProfile",
+      "description": "Tailored assistant profile synced across devices for an authenticated Kairo user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "occupation": {
+          "type": "string",
+          "description": "User role or what they do."
+        },
+        "careerFocus": {
+          "type": "string",
+          "description": "User career goal."
+        },
+        "needs": {
+          "type": "array",
+          "description": "List of tailored assistant needs."
+        },
+        "hobbies": {
+          "type": "array",
+          "description": "List of user hobbies and interests."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred global or native language code."
+        },
+        "activePersonaId": {
+          "type": "string",
+          "description": "Active Kairo specialist persona identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "occupation",
+        "careerFocus",
+        "needs",
+        "hobbies",
+        "preferredLanguage",
+        "activePersonaId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LinkedDevice": {
+      "title": "LinkedDevice",
+      "description": "A mobile, tablet, or desktop device linked to the user's Kairo account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this device link."
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Friendly name of the linked device."
+        },
+        "platform": {
+          "type": "string",
+          "description": "Device platform label such as Android Phone, Tablet, or Desktop."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "PAUSED"],
+          "description": "Sync status of the linked device."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when device last synced via FieldValue.serverTimestamp()."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when device was linked via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "deviceName",
+        "platform",
+        "status",
+        "lastSeenAt",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserAccountProfile"
+      },
+      "description": "Authenticated user's tailored Kairo profile document."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": {
+        "$ref": "#/entities/LinkedDevice"
+      },
+      "description": "Devices linked under the same authenticated Kairo account."
+    }
+  }
+}

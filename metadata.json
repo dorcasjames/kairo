@@ -1,0 +1,9 @@
+{
+  "name": "Kairo",
+  "description": "Accessible voice and vision AI assistant in any global or native language, with offline device controls, boot readiness, specialist personas, and zero-financial-data privacy.",
+  "requestFramePermissions": [
+    "RECORD_AUDIO",
+    "CAMERA"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
